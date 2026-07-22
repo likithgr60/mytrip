@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+.hotel-card{
+ text-align: center;
+}
+img{
+    width:300px;
+    height:200px;
+    object-fit:cover;
+}
+
+        </style>
+    </head>
+ <body>
+ <div class="hotel-card">
+    <img src="taj.avif" alt="Hotel">
+    <h3>TAJ HOTEL</h3>
+    <p>⭐⭐⭐⭐⭐</p>
+    <p>₹5,000 / night</p>
+<button onclick="bookHotel('Taj Hotel',5000)">Book Now</button><br>
+ <br>
+    <img src="time.jpg" alt="Hotel">
+    <h3>THE ONTIME HOTEL</h3>
+    <p>⭐⭐⭐⭐⭐</p>
+    <p>₹4,000 / night</p>
+<button onclick="bookHotel('Ontime Hotel',4000)">Book Now</button>
+ </div>
+
+ <script>
+function bookHotel(hotelName, price){
+
+    localStorage.setItem("bookingType", "Hotel");
+    localStorage.setItem("hotelName", hotelName);
+    localStorage.setItem("hotelPrice", price);
+
+    window.location.href = "payment.html";
+}
+</script>
+</script>
+        </body>
+</html>

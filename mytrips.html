@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Trips</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fa;
+    padding:30px;
+}
+
+.card{
+    background:white;
+    max-width:600px;
+    margin:auto;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>My Bookings</h2>
+
+    <p><b>Route:</b> <span id="route"></span></p>
+    <p><b>Airline:</b> <span id="airline"></span></p>
+    <p><b>Amount:</b> ₹<span id="price"></span></p>
+</div>
+
+<script>
+document.getElementById("route").innerHTML =
+localStorage.getItem("bookedFrom") +
+" ➜ " +
+localStorage.getItem("bookedTo");
+
+document.getElementById("airline").innerHTML =
+localStorage.getItem("bookedAirline");
+
+document.getElementById("price").innerHTML =
+localStorage.getItem("bookedPrice");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booking Success</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f5f7fa;
+}
+
+.box{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>✅ Booking Successful</h1>
+
+    <p>Your ticket has been booked.</p>
+
+    <h3 id="bookingId"></h3>
+    <p id="details"></p>
+    <a href="index.html">
+        <button>Go Home</button>
+    </a>
+</div>
+
+<script>
+let booking =
+"TT" + Math.floor(Math.random()*100000);
+
+document.getElementById("bookingId").innerHTML =
+"Booking ID: " + booking;
+
+let type = localStorage.getItem("bookingType");
+
+if(type === "Hotel"){
+    document.getElementById("details").innerHTML =
+    "🏨 Hotel Booked: " +
+    localStorage.getItem("hotelName") +
+    "<br>Amount: ₹" +
+    localStorage.getItem("hotelPrice");
+}
+else{
+    document.getElementById("details").innerHTML =
+    "✈️ Flight Booked: " +
+    localStorage.getItem("airline") +
+    "<br>Amount: ₹" +
+    localStorage.getItem("price");
+}
+</script>
+
+</body>
+</html>

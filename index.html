@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Booking</title>
+<style> 
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#051937,#004d7a,#f5f7fa);
+    min-height:100vh;
+    background:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05') center/cover no-repeat fixed;
+}
+
+/* HEADER */
+.header{
+    color:#f7f4f4;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#d60d0d;
+}
+
+.nav{
+    display:flex;
+    gap:25px;
+}
+
+.nav a{
+    text-decoration:none;
+    color:#fff;
+}
+
+.login-btn{
+    background:#00a2ff;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+    position: relative;
+    margin-top: 100px;
+    margin-left: 47px;
+}
+
+.services{
+    position: absolute;
+    top: -55px;          /* Float above the container */
+    left: 47%;
+    transform: translateX(-50%);
+    width: 80%;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background: #fff;
+    padding: 18px 10px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    z-index: 100;
+}
+.service{
+    text-align:center;
+    cursor:pointer;
+}
+
+.service i{
+    font-size:30px;
+}
+
+.service p{
+    margin-top:8px;
+    font-weight:bold;
+}
+
+/* BOOKING CARD */
+.booking-card{
+    left: 50%;
+    background:#fefcfc;
+    padding:30px;
+    border-radius:0 0 20px 20px;
+    box-shadow:0 5px 20px rgba(253, 252, 252, 0.1);
+    border-radius: 50px;
+    width: 1100px;
+    height: 500px;
+    margin-bottom: 40px;
+}
+.ai-container{
+    display:flex;
+    align-items:center;
+    gap: 15px;
+    margin-bottom: 15px;
+    margin-top: 30px;
+    margin-left: 150px;
+
+}
+.ai-search{
+  position: relative;
+}
+
+.ai-search input{
+    width:500px;
+    border-radius: 30px;
+    height: 45px;
+    border: 3px solid #4c9ae8;
+    padding: 0 15px;
+}
+.ai-search input:focus{
+    outline: none;
+    box-shadow: 0 0 10px rgba(76, 154, 232, 0.7);
+}
+#aiResult{
+    margin-top:15px;
+    color:#0072ff;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.play{
+    position:absolute;
+    height: 40px;
+    width: 40px;
+    border-radius: 50px;
+    background:rgb(87, 174, 241);
+    border:none;
+    font-size:22px;
+    cursor:pointer;
+    color: white;
+}
+
+.trip-type{
+    display:flex;
+    gap:25px;
+    margin-bottom:20px;
+}
+
+.trip-type label{
+    font-weight:bold;
+}
+
+/* FORM */
+.form{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+}
+
+.box{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+}
+
+.box label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.box input,
+.box select{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:18px;
+}
+
+/* FARES */
+.fares{
+    margin-top:25px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.fare{
+    border:1px solid #ddd;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.fare:hover{
+    background:#e8f4ff;
+}
+
+/* SEARCH BUTTON */
+.search-section{
+    text-align:center;
+    margin-top:35px;
+}
+
+.search-btn{
+    border:none;
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    color:#fff;
+    font-size:22px;
+    padding:15px 80px;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,114,255,.4);
+}
+
+.search-btn:hover{
+    transform:scale(1.05);
+}
+
+/* RESULT */
+.result{
+    margin-top:25px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    color:#0072ff;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+    .form{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .form{
+        grid-template-columns:1fr;
+    }
+    .nav{
+        display:none;
+    }
+}
+footer{
+    background:rgba(0,0,0,0.3);
+    backdrop-filter:blur(5px);
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">
+        Travel<span>Trip</span>
+    </div>
+
+    <div class="nav">
+       
+    </div>
+
+    <button class="login-btn" onclick="window.location.href='login.html'">
+    Login / Signup
+</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="container">
+    <div class="services">
+        <div class="service" onclick="window.location.href='flights.html'">
+            ✈️ <p>Flights</p>
+        </div>
+        <div class="service" onclick="window.location.href='hotels.html'">
+            🏨 <p>Hotels</p>
+        </div>
+        <div class="service">🏡 <p>Homestays</p></div>
+        <div class="service">🚆 <p>Trains</p></div>
+        <div class="service">🚌 <p>Buses</p></div>
+        <div class="service">🚖 <p>Cabs</p></div>
+        <div class="service">🌍 <p>Holiday</p></div>
+        <div class="service" onclick="window.location.href='mytrips.html'">
+            🧳 <p>My Trips</p>
+        </div>
+    </div>
+   
+    <div class="booking-card">
+       <div class="ai-container">
+    <img src="myraAI.webp" alt="AI Assistant">
+
+    <div class="ai-search">
+        <input type="text" placeholder="Try asking something...">
+        <button class="play" onclick="aiSearch()">⮝</button>
+    </div></div>
+<div id="aiResult"></div>
+    
+<br>
+        <div class="trip-type">
+            <label><input type="radio" name="trip" checked> One Way</label>
+            <label><input type="radio" name="trip"> Round Trip</label>
+            <label><input type="radio" name="trip"> Multi City</label>
+        </div>
+
+        <div class="form">
+            <div class="box">
+                <label>From</label>
+                <input type="text" id="from" placeholder="Enter Departure City">
+            </div>
+
+            <div class="box">
+                <label>To</label>
+                <input type="text" id="to" placeholder="Enter Destination City">
+            </div>
+
+            <div class="box">
+                <label>Departure</label>
+                <input type="date" id="date">
+            </div>
+
+            <div class="box">
+                <label>Return</label>
+                <input type="date">
+            </div>
+
+            <div class="box">
+                <label>Travellers</label>
+                <select id="travellers">
+                    <option>1 Traveller</option>
+                    <option>2 Travellers</option>
+                    <option>3 Travellers</option>
+                    <option>4 Travellers</option>
+                    <option>5 Travellers</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="fares">
+            <div class="fare">Regular</div>
+            <div class="fare">Student</div>
+            <div class="fare">Senior Citizen</div>
+            <div class="fare">Armed Forces</div>
+            <div class="fare">Doctor & Nurse</div>
+        </div>
+
+        <div class="search-section">
+            <button class="search-btn" onclick="searchFlight()">SEARCH</button>
+        </div>
+
+        <div id="result" class="result"></div>
+    </div>
+</div>
+<footer>
+    <p>© 2026 TravelTrip. All Rights Reserved.</p>
+    <p>Email: support@traveltrip.com</p>
+    <p>Phone: +91 XXXXX XXXXX</p>
+</footer>
+<script>
+function searchFlight(){
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+    let date = document.getElementById("date").value;
+    let travellers = document.getElementById("travellers").value;
+
+    if(from==="" || to===""){
+        alert("Please enter From and To cities");
+        return;
+    }
+                                                
+    localStorage.setItem("from", from);
+    localStorage.setItem("to", to);
+    localStorage.setItem("date", date);
+    localStorage.setItem("travellers", travellers);
+
+    window.location.href = "flights.html";
+}
+function aiSearch(){
+
+    let query = document.querySelector(".ai-search input").value.toLowerCase();
+
+    if(query.includes("flight")){
+        document.getElementById("aiResult").innerHTML =
+        "✈️ Searching Flights...";
+    }
+    else if(query.includes("hotel")){
+        document.getElementById("aiResult").innerHTML =
+        "🏨 Showing Hotels...";
+    }
+    else if(query.includes("bus")){
+        document.getElementById("aiResult").innerHTML =
+        "🚌 Searching Buses...";
+    }
+    else if(query.includes("train")){
+        document.getElementById("aiResult").innerHTML =
+        "🚆 Searching Trains...";
+    }
+    else{
+        document.getElementById("aiResult").innerHTML =
+        "🤖 Sorry, I couldn't understand that.";
+    }
+}
+</script>
+</body>
+</html>
